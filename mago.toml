@@ -1,0 +1,280 @@
+# Mago (https://mago.carthage.software) at its strictest: every linter rule on, the
+# analyzer strict on types, nulls, exceptions and dead code, every level fails, no
+# baseline. A deliberate exception is marked where it is, with @mago-expect and a reason.
+#
+#   vendor/bin/mago fmt        vendor/bin/mago lint        vendor/bin/mago analyze
+
+php-version = "8.5"
+
+[source]
+paths = ["src", "tests"]
+includes = ["vendor"]
+# The test site and the plugin's templates (components and pages) are a site's code,
+# HTML with variables the views inject: the tests that render them check them.
+excludes = ["tests/site", "pages"]
+
+# Tempest's own formatter settings (vendor/bin/mago fmt).
+[formatter]
+print-width = 180
+tab-width = 4
+use-tabs = false
+indent-heredoc = false
+space-after-logical-not-unary-prefix-operator = true
+null-type-hint = "question"
+space-before-arrow-function-parameter-list-parenthesis = true
+always-break-named-arguments-list = false
+preserve-breaking-member-access-chain = true
+preserve-breaking-argument-list = true
+preserve-breaking-array-like = true
+preserve-breaking-parameter-list = true
+preserve-breaking-attribute-list = true
+preserve-breaking-conditional-expression = true
+empty-line-after-opening-tag = false
+
+[linter]
+integrations = ["pest", "phpunit", "tempest"]
+# Every level fails, down to notes.
+minimum-fail-level = "Note"
+
+[linter.rules]
+ambiguous-constant-access = { enabled = true }
+ambiguous-function-call = { enabled = true }
+array-style = { enabled = true }
+assert-description = { enabled = true }
+assertion-style = { enabled = true }
+block-statement = { enabled = true }
+braced-string-interpolation = { enabled = true }
+class-name = { enabled = true }
+combine-consecutive-issets = { enabled = true }
+constant-condition = { enabled = true }
+constant-name = { enabled = true }
+cyclomatic-complexity = { enabled = true }
+deprecated-cast = { enabled = true }
+deprecated-shell-execute-string = { enabled = true }
+deprecated-switch-semicolon = { enabled = true }
+disallowed-functions = { enabled = true }
+disallowed-type-instantiation = { enabled = true }
+enum-name = { enabled = true }
+excessive-nesting = { enabled = true }
+excessive-parameter-list = { enabled = true }
+explicit-nullable-param = { enabled = true }
+explicit-octal = { enabled = true }
+file-name = { enabled = true }
+final-controller = { enabled = true }
+function-name = { enabled = true }
+halstead = { enabled = true }
+identity-comparison = { enabled = true }
+ineffective-format-ignore-next = { enabled = true }
+ineffective-format-ignore-region = { enabled = true }
+inline-variable-return = { enabled = true }
+instanceof-stringable = { enabled = true }
+interface-name = { enabled = true }
+invalid-open-tag = { enabled = true }
+kan-defect = { enabled = true }
+literal-named-argument = { enabled = true }
+loop-does-not-iterate = { enabled = true }
+lowercase-keyword = { enabled = true }
+lowercase-type-hint = { enabled = true }
+method-name = { enabled = true }
+missing-docs = { enabled = true }
+no-alias-function = { enabled = true }
+no-alternative-syntax = { enabled = true }
+no-array-accumulation-in-loop = { enabled = true }
+no-assign-in-argument = { enabled = true }
+no-assign-in-condition = { enabled = true }
+no-boolean-flag-parameter = { enabled = true }
+no-closing-tag = { enabled = true }
+no-dead-store = { enabled = true }
+no-debug-symbols = { enabled = true }
+no-duplicate-match-arm = { enabled = true }
+no-else-clause = { enabled = true }
+no-empty = { enabled = true }
+no-empty-catch-clause = { enabled = true }
+no-empty-comment = { enabled = true }
+no-empty-loop = { enabled = true }
+no-error-control-operator = { enabled = true }
+no-eval = { enabled = true }
+no-ffi = { enabled = true }
+no-fully-qualified-global-class-like = { enabled = true }
+no-fully-qualified-global-constant = { enabled = true }
+no-fully-qualified-global-function = { enabled = true }
+no-global = { enabled = true }
+no-goto = { enabled = true }
+no-hash-comment = { enabled = true }
+no-hash-emoji = { enabled = true }
+no-ini-set = { enabled = true }
+no-inline = { enabled = true }
+no-insecure-comparison = { enabled = true }
+no-is-null = { enabled = true }
+no-isset = { enabled = true }
+no-iterator-to-array-in-foreach = { enabled = true }
+no-legacy-constructor = { enabled = true }
+no-literal-namespace-string = { enabled = true }
+no-literal-password = { enabled = true }
+no-missing-format-argument = { enabled = true }
+no-multi-assignments = { enabled = true }
+no-negated-ternary = { enabled = true }
+no-nested-ternary = { enabled = true }
+no-noop = { enabled = true }
+no-null-property-init = { enabled = true }
+no-only = { enabled = true }
+no-parameter-shadowing = { enabled = true }
+no-php-tag-terminator = { enabled = true }
+no-protected-in-final = { enabled = true }
+no-redundant-binary-string-prefix = { enabled = true }
+no-redundant-block = { enabled = true }
+no-redundant-continue = { enabled = true }
+no-redundant-else = { enabled = true }
+no-redundant-file = { enabled = true }
+no-redundant-final = { enabled = true }
+no-redundant-isset = { enabled = true }
+no-redundant-label = { enabled = true }
+no-redundant-literal-return = { enabled = true }
+no-redundant-math = { enabled = true }
+no-redundant-method-override = { enabled = true }
+no-redundant-nullsafe = { enabled = true }
+no-redundant-parentheses = { enabled = true }
+no-redundant-readonly = { enabled = true }
+no-redundant-string-concat = { enabled = true }
+no-redundant-use = { enabled = true }
+no-redundant-variable = { enabled = true }
+no-redundant-write-visibility = { enabled = true }
+no-redundant-yield-from = { enabled = true }
+no-request-variable = { enabled = true }
+no-self-assignment = { enabled = true }
+no-shell-execute-string = { enabled = true }
+no-short-bool-cast = { enabled = true }
+no-short-opening-tag = { enabled = true }
+no-shorthand-ternary = { enabled = true }
+no-side-effects-with-declarations = { enabled = true }
+no-sprintf-concat = { enabled = true }
+no-trailing-space = { enabled = true }
+no-underscore-class = { enabled = true }
+no-unsafe-finally = { enabled = true }
+no-unused-closure-capture = { enabled = true }
+no-unused-global = { enabled = true }
+no-unused-return-value = { enabled = true }
+no-unused-static = { enabled = true }
+no-variable-variable = { enabled = true }
+no-void-reference-return = { enabled = true }
+optional-param-order = { enabled = true }
+prefer-array-spread = { enabled = true }
+prefer-arrow-function = { enabled = true }
+prefer-datetimeimmutable-create-from-timestamp = { enabled = true }
+prefer-early-continue = { enabled = true }
+prefer-early-return = { enabled = true }
+prefer-explode-over-preg-split = { enabled = true }
+prefer-first-class-callable = { enabled = true }
+prefer-null-coalescing-assignment = { enabled = true }
+prefer-self = { enabled = true }
+prefer-self-return-type = { enabled = true }
+prefer-static-closure = { enabled = true }
+prefer-test-attribute = { enabled = true }
+prefer-while-loop = { enabled = true }
+property-name = { enabled = true }
+readable-literal = { enabled = true }
+redundant-static = { enabled = true }
+require-namespace = { enabled = true }
+require-preg-quote-delimiter = { enabled = true }
+sensitive-parameter = { enabled = true }
+single-class-per-file = { enabled = true }
+sorted-integer-keys = { enabled = true }
+str-contains = { enabled = true }
+str-starts-with = { enabled = true }
+strict-assertions = { enabled = true }
+strict-behavior = { enabled = true }
+strict-types = { enabled = true }
+string-style = { enabled = true }
+suspicious-explode-arguments = { enabled = true }
+switch-continue-to-break = { enabled = true }
+tagged-fixme = { enabled = true }
+tagged-todo = { enabled = true }
+tainted-data-to-sink = { enabled = true }
+too-many-enum-cases = { enabled = true }
+too-many-methods = { enabled = true }
+too-many-properties = { enabled = true }
+trait-name = { enabled = true }
+use-compound-assignment = { enabled = true }
+use-dedicated-expectation = { enabled = true }
+use-simpler-expectation = { enabled = true }
+use-specific-assertions = { enabled = true }
+use-specific-expectations = { enabled = true }
+valid-docblock = { enabled = true }
+variable-name = { enabled = true }
+yoda-conditions = { enabled = true }
+
+# For other ecosystems; Lapis uses none of them:
+# middleware-in-routes (Laravel)
+# no-db-schema-change (WordPress)
+# no-direct-db-query (WordPress)
+# no-implicit-model-query (Laravel)
+# no-request-all (Laravel)
+# no-roles-as-capabilities (WordPress)
+# no-service-state-mutation (Symfony)
+# no-unescaped-output (WordPress)
+# nonce-verification (WordPress)
+# prefer-anonymous-migration (Laravel)
+# prefer-array-validation-rules (Laravel)
+# prefer-casts-method (Laravel)
+# prefer-dedicated-status-assertion (Laravel)
+# prefer-fake-helper (Laravel)
+# prefer-interface (Symfony)
+# prefer-pre-increment (Symfony)
+# prefer-view-array (Laravel)
+# prepared-sql (WordPress)
+# psl-array-functions (PSL)
+# psl-data-structures (PSL)
+# psl-datetime (PSL)
+# psl-math-functions (PSL)
+# psl-output (PSL)
+# psl-randomness-functions (PSL)
+# psl-regex-functions (PSL)
+# psl-sleep-functions (PSL)
+# psl-string-functions (PSL)
+# use-wp-functions (WordPress)
+# validated-sanitized-input (WordPress)
+
+[analyzer]
+# Pest binds $this inside its test closures to the test case, which Mago cannot see
+# (a false finding on every line). The linter still checks the tests.
+excludes = ["tests"]
+minimum-fail-level = "Note"
+find-unused-expressions = true
+find-unused-definitions = true
+find-overly-wide-return-types = true
+find-overly-wide-throw-types = true
+analyze-dead-code = true
+check-throws = true
+# Not for callers to handle, so not in their @throws: PHP's own errors (ValueError,
+# ArithmeticError…), no system randomness, reflection on a closure or class that is
+# there (a missing one is a bug), a bug in the site's or a plugin's code
+# (SiteCodeWasInvalid), a container that cannot build a class (wiring bugs), and a
+# failed assertion in the test helpers.
+unchecked-exceptions = [
+    "Error",
+    "Random\\RandomException",
+    "ReflectionException",
+    "Lapis\\SiteCodeWasInvalid",
+    "Tempest\\Container\\Exceptions\\ContainerException",
+    "Psr\\Container\\ContainerExceptionInterface",
+    "PHPUnit\\Framework\\Exception",
+]
+check-dead-catch = true
+check-throw-type-covariance = true
+strict-list-index-checks = true
+strict-array-index-existence = true
+allow-array-truthy-operand = false
+no-boolean-literal-comparison = true
+check-missing-type-hints = true
+check-closure-missing-type-hints = true
+check-arrow-function-missing-type-hints = true
+check-missing-override = true
+find-unused-parameters = true
+trust-existence-checks = false
+check-property-initialization = true
+check-use-statements = true
+check-experimental = true
+check-name-casing = true
+enforce-class-finality = true
+require-api-or-internal = true
+allow-side-effects-in-conditions = false
