@@ -8,6 +8,7 @@ Cookie-based A/B testing with conversion tracking and built-in statistical signi
 - **Conversion tracking** — lightweight `POST /lapis-ab/convert` endpoint (`204 No Content`) plus automatic conversion tracking on Lapis form submissions (`FormSubmitted`).
 - **Pure-PHP statistical significance** — two-proportion z-test (`Significance::evaluate()`) requiring at least 30 impressions per variant and 95% confidence (`|z| >= 1.96`).
 - **Editor panel (`More → A/B Testing`)** — create, pause, resume, declare a winner, delete experiments, inspect metrics and confidence, and copy ready-to-use `<x-ab>` snippets.
+- **MCP tools** — exposes `ab_tests_list`, `ab_test_results`, `ab_test_create`, and `ab_test_status` to local (`./lapis mcp`) and remote (`POST /_lapis/mcp`) AI assistants with read-only and role-ability enforcement.
 
 ## Template Usage (`<x-ab>`)
 
@@ -98,3 +99,14 @@ Protected editor API endpoints (session auth + `X-Lapis-Token` CSRF on writes):
 - `POST /_lapis/api/ab-test/create`
 - `POST /_lapis/api/ab-test/status`
 - `POST /_lapis/api/ab-test/delete`
+
+## MCP Tools
+
+When running on Lapis CMS 1.3+, the plugin automatically registers four tools via `Lapis\Events\McpRegistering`:
+
+| Tool | Access | Description |
+|---|---|---|
+| `ab_tests_list` | Read-only | Lists all experiments with variants, metrics, and statistical significance. |
+| `ab_test_results` | Read-only | Returns per-variant stats and significance for a single experiment (`slug`). |
+| `ab_test_create` | Write (admin / `settings`) | Creates a new running experiment (`slug`, `name`, optional `variants` defaulting to `['a', 'b']`). |
+| `ab_test_status` | Write (admin / `settings`) | Updates status (`running`, `paused`, or `completed`) and optional `winner` for `slug`. |
