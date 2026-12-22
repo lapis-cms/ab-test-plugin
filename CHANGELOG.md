@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 – 2026-12-22
 
 - Added MCP tools (`ab_tests_list`, `ab_test_results`, `ab_test_create`, `ab_test_status`) via `Lapis\Events\McpRegistering` with read-only filtering, admin `settings` ability checks, and audit logging. Requires `lapis/cms ^1.3`.
 
