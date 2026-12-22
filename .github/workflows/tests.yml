@@ -26,8 +26,7 @@ jobs:
       - name: Composer
         run: |
           composer validate --strict --no-check-lock
-          composer config repositories.lapis-cms vcs https://github.com/lapis-cms/cms.git
-          composer require "lapis/cms:dev-main as 1.2.0" --no-interaction --no-progress
+          composer install --no-interaction --no-progress
 
       - name: Mago format
         run: vendor/bin/mago fmt --check
@@ -89,9 +88,7 @@ jobs:
           coverage: none
 
       - name: Composer
-        run: |
-          composer config repositories.lapis-cms vcs https://github.com/lapis-cms/cms.git
-          composer require "lapis/cms:dev-main as 1.2.0" --no-interaction --no-progress
+        run: composer install --no-interaction --no-progress
 
       - name: Pest
         run: vendor/bin/pest -c phpunit.${{ matrix.database }}.xml
