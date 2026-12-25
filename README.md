@@ -1,6 +1,8 @@
 # Lapis A/B Testing (`lapis/ab-test`)
 
-Cookie-based A/B testing with conversion tracking and built-in statistical significance for [Lapis CMS](https://lapis-cms.dev). Zero extra PHP or JS dependencies.
+Test which version of a heading, button or other element leads to more conversions on your [Lapis CMS](https://lapis-cms.dev) site. The plugin uses a cookie to show returning visitors the same version. It requires no additional PHP or JavaScript packages.
+
+Run `composer require lapis/ab-test` in your project folder. Open **More → A/B Testing** to create an experiment and copy the template code.
 
 ## Features
 
@@ -26,8 +28,8 @@ Wrap each competing variant in `<x-ab>`:
 
 How variant resolution works:
 
-1. **Running** — if the visitor already has a sticky `lapis_ab` cookie for the experiment, they see the same variant (without recounting impressions). Otherwise a variant is chosen randomly, persisted in `lapis_ab` for 30 days, and one impression is recorded. Shared page caching is bypassed and `Cache-Control: private, no-store` is sent so variants never bleed across visitors.
-2. **Paused** — no new impressions are recorded; returning visitors keep their cookie variant and new visitors see the first variant.
+1. **Running:** The plugin randomly assigns each new visitor a version, counts one impression and saves the choice in the `lapis_ab` cookie for 30 days. Returning visitors with that cookie see the same version without another impression. The plugin bypasses the shared page cache and sends `Cache-Control: private, no-store`.
+2. **Paused:** The plugin stops counting impressions. Returning visitors keep their version. New visitors see the first version.
 3. **Completed** — every visitor sees the declared winner (ignoring any older cookie), and normal page caching resumes when no experiments are running.
 
 ## Conversion Tracking
